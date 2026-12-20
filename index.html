@@ -257,16 +257,16 @@ input{background:var(--card2);border:1px solid var(--line);color:var(--ink);font
 const KEY='finanzas-jesus-v1';
 const COLORS=['#4f8cff','#ff9f0a','#ffd60a','#ff5c8a','#a08cff','#30d5c8','#ff6b3d','#7bd88f','#c77dff','#64d2ff'];
 const DEF={inc:1200000,goal:3800000,gName:'Portátil',fare:3700,pk:[
- {id:'meta',n:'Meta',a:634200,c:'#4f8cff'},
- {id:'fijos',n:'Gastos Fijos y Gym',a:203900,c:'#ff9f0a',items:[
+ {id:'meta',n:'Meta',a:599200,c:'#4f8cff'},
+ {id:'fijos',n:'Gastos Fijos y Gym',a:238900,c:'#ff9f0a',items:[
   {id:'netflix',n:'Netflix',a:11000},{id:'crunchyroll',n:'Crunchyroll',a:5000},{id:'spotify',n:'Spotify',a:5000},
   {id:'celular',n:'Celular',a:30000},{id:'internet',n:'Internet',a:95000},
-  {id:'smartfit',n:'Smart Fit Black (mío)',a:119900},{id:'gustavo',n:'Smart Fit Black Gustavo',a:119900}]},
+  {id:'smartfit',n:'Smart Fit Black (mío)',a:119900},{id:'gustavo',n:'Smart Fit Black Gustavo',a:119900},{id:'claude',n:'Claude',a:70000}]},
  {id:'pasajes',n:'Pasajes Lun-Sáb',a:136900,c:'#ffd60a'},
  {id:'novia',n:'Salidas Novia',a:125000,c:'#ff5c8a'},
  {id:'colchon',n:'Colchón Personal',a:100000,c:'#a08cff'}]};
-const DEF_ALLOC=Object.fromEntries(DEF.pk.map(p=>[p.id,p.a]));
-const RX={gustavo:/gustavo/,smartfit:/smart\s?fit|gym|gimnasio/,netflix:/netflix/,crunchyroll:/crunchy/,spotify:/spotify/,celular:/celular|recarga|plan de datos|minutos/,internet:/internet|wifi|wi-fi|fibra/};
+const DEF_ALLOC={meta:634200,fijos:203900,pasajes:136900,novia:125000,colchon:100000};
+const RX={gustavo:/gustavo/,smartfit:/smart\s?fit|gym|gimnasio/,netflix:/netflix/,crunchyroll:/crunchy/,spotify:/spotify/,celular:/celular|recarga|plan de datos|minutos/,internet:/internet|wifi|wi-fi|fibra/,claude:/claude|anthropic/};
 const ITEMS=[
  {k:'admin',l:'Cuota de administración',re:/administraci|cuota de admin/,p:'fijos',d:0},
  {k:'pasaje',l:'Pasajes',re:/pasaje|bus\b|buseta|transmetro|transporte|colectivo|taxi|uber|didi|mototaxi/,p:'pasajes',d:-1},
@@ -286,6 +286,9 @@ let S={e:[]};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.e))S=o}}catch(_){}
 if(!S.cfg)S.cfg=clone(DEF);
 S.cfg.pk.forEach(p=>{if(!p.items)p.items=[]});
+S.mig=S.mig||[];
+if(!S.mig.includes('claude')){S.mig.push('claude');const f=S.cfg.pk.find(p=>p.id==='fijos'),m=S.cfg.pk.find(p=>p.id==='meta');
+ if(f&&!f.items.some(i=>i.id==='claude')){f.items.push({id:'claude',n:'Claude',a:70000});if(m&&f.a===203900&&m.a===634200){f.a=238900;m.a=599200}}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const C=()=>S.cfg;
